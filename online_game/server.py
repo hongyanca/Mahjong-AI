@@ -380,16 +380,16 @@ class GameEnvironment(object):
             max_score_action, max_score = max(action_score_dict.items(), key=lambda x: x[1])
             if max_score < 0.5:  # 行为意愿均低于阈值，选择pass
                 if not after_tsumo and not self.fast and random.random() < 0.7:
-                    time.sleep(1 + random.random() * 3)
+                    time.sleep(1 + random.random())
                 return actions[0]
             if not self.fast:
-                time.sleep(1 + random.random() * 3)
+                time.sleep(1 + random.random())
             return actions[max_score_action]
         return actions[0]
 
     def discard_by_ai(self, who, tiles, banned):
         if not self.fast:
-            time.sleep(1 + random.random() * 2)
+            time.sleep(1 + random.random())
         if banned:
             tiles = [_ for _ in tiles if _ // 4 not in banned]
         state = self.game.get_feature(who)
@@ -869,7 +869,7 @@ class GameEnvironment(object):
 
     async def random_delay(self):
         if not self.fast and random.random() < 0.1:
-            await asyncio.sleep(1 + random.random() * 3)
+            await asyncio.sleep(1 + random.random())
         return {'type': 'pass'}
 
     async def handle_discard(self, who, tile_id, mode, after_tsumo=True, is_riichi_tile=False):
