@@ -1,3 +1,5 @@
 __pycache__/
 model/saved/
+model/onnx/
 weights/
+bin/
